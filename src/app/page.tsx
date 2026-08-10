@@ -5,6 +5,7 @@ import Loader from "@/components/Loader";
 import Navbar from "@/components/Navbar";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import Hero from "@/components/Hero";
+import WishCardModal from "@/components/WishCardModal";
 import Countdown from "@/components/Countdown";
 import DayUnlockGrid from "@/components/DayUnlockGrid";
 import FriendshipSection from "@/components/FriendshipSection";
@@ -17,17 +18,26 @@ import { FaHeart } from "react-icons/fa";
 
 export default function Home() {
   const [loadingComplete, setLoadingComplete] = useState(false);
+  const [isWishModalOpen, setIsWishModalOpen] = useState(false);
+
+  const handleLoaderComplete = () => {
+    setLoadingComplete(true);
+    // Auto-open Wish Card modal on site load with confetti explosion!
+    setTimeout(() => {
+      setIsWishModalOpen(true);
+    }, 400);
+  };
 
   return (
     <>
-      {!loadingComplete && <Loader onComplete={() => setLoadingComplete(true)} />}
+      {!loadingComplete && <Loader onComplete={handleLoaderComplete} />}
 
       <div className={`relative min-h-screen ${!loadingComplete ? "opacity-0" : "opacity-100 transition-opacity duration-1000"}`}>
         <BackgroundEffects />
         <Navbar />
 
         <main className="relative z-10 space-y-12">
-          <Hero />
+          <Hero onOpenWishCard={() => setIsWishModalOpen(true)} />
           <Countdown />
           <DayUnlockGrid />
           <FriendshipSection />
@@ -37,6 +47,12 @@ export default function Home() {
           <WishWall />
           <SurpriseSection />
         </main>
+
+        {/* Birthday Wish Card Surprise Popup Modal */}
+        <WishCardModal
+          isOpen={isWishModalOpen}
+          onClose={() => setIsWishModalOpen(false)}
+        />
 
         {/* Footer */}
         <footer className="relative z-10 py-12 px-4 border-t border-slate-800/80 text-center no-print">
