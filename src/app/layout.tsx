@@ -35,7 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${poppins.variable} ${inter.variable} antialiased min-h-screen relative bg-slate-950 text-slate-100 selection:bg-purple-500 selection:text-white`}
+        className={`${poppins.variable} ${inter.variable} antialiased min-h-screen relative bg-gradient-to-b from-rose-950 via-pink-950 to-purple-950 text-pink-50 selection:bg-pink-500 selection:text-white`}
       >
         <SmoothScroll>
           {children}

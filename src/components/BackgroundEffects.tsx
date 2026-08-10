@@ -31,15 +31,15 @@ export default function BackgroundEffects() {
       speed: Math.random() * 0.02 + 0.005,
     }));
 
-    // Create 20 floating particles
-    const particles = Array.from({ length: 20 }, () => ({
+    // Create 25 floating pink & gold celebratory heart-like particles
+    const particles = Array.from({ length: 25 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height + height,
       size: Math.random() * 4 + 2,
       speedY: Math.random() * 0.8 + 0.3,
       speedX: (Math.random() - 0.5) * 0.4,
       alpha: Math.random() * 0.6 + 0.2,
-      color: ["#7c3aed", "#06b6d4", "#f59e0b", "#10b981"][Math.floor(Math.random() * 4)],
+      color: ["#ec4899", "#f43f5e", "#f59e0b", "#d946ef", "#fda4af"][Math.floor(Math.random() * 5)],
     }));
 
     const render = () => {
@@ -55,8 +55,8 @@ export default function BackgroundEffects() {
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
         ctx.fillStyle = isLight
-          ? `rgba(109, 40, 217, ${Math.abs(star.alpha) * 0.6})`
-          : `rgba(248, 250, 252, ${Math.abs(star.alpha)})`;
+          ? `rgba(219, 39, 119, ${Math.abs(star.alpha) * 0.6})`
+          : `rgba(255, 228, 230, ${Math.abs(star.alpha)})`;
         ctx.fill();
       });
 
@@ -89,13 +89,14 @@ export default function BackgroundEffects() {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {/* Dynamic Aurora Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-purple-950/20 to-slate-950 dark-gradient" />
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-purple-100/40 to-cyan-50/50 light-gradient opacity-0 html.light:&:opacity-100 transition-opacity duration-500" />
+      {/* Dynamic Pink Aurora Gradient Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-rose-950 via-pink-950 to-purple-950 dark-gradient" />
+      <div className="absolute inset-0 bg-gradient-to-br from-rose-50 via-pink-100/60 to-purple-50 light-gradient opacity-0 html.light:&:opacity-100 transition-opacity duration-500" />
 
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-pulse-glow" />
-      <div className="absolute top-1/3 -right-40 w-96 h-96 bg-cyan-600/20 rounded-full blur-3xl animate-pulse-glow" />
-      <div className="absolute bottom-10 left-1/4 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl animate-pulse-glow" />
+      {/* Glowing Ambient Pink & Rose Orbs */}
+      <div className="absolute -top-40 -left-40 w-96 h-96 bg-pink-600/30 rounded-full blur-3xl animate-pulse-glow" />
+      <div className="absolute top-1/3 -right-40 w-96 h-96 bg-rose-500/25 rounded-full blur-3xl animate-pulse-glow" />
+      <div className="absolute bottom-10 left-1/4 w-96 h-96 bg-fuchsia-600/20 rounded-full blur-3xl animate-pulse-glow" />
 
       {/* Starry Night Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />

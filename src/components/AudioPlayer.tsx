@@ -242,14 +242,14 @@ export default function AudioPlayer() {
       <div className="relative flex flex-col sm:flex-row items-end sm:items-center gap-2">
         {/* Controls & Lyrics Bar */}
         {(showControls || isPlaying) && (
-          <div className="flex items-center gap-3 glass-card px-4 py-2.5 rounded-full border border-purple-500/40 animate-fade-in shadow-2xl bg-slate-900/90 backdrop-blur-md">
+          <div className="flex items-center gap-3 glass-card px-4 py-2.5 rounded-full border border-pink-500/40 animate-fade-in shadow-2xl bg-rose-950/90 backdrop-blur-md">
             <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5 whitespace-nowrap">
-              <FaMusic className="animate-spin text-purple-400" />
+              <FaMusic className="animate-spin text-pink-400" />
               <span>{currentLyrics}</span>
             </span>
 
             {/* Fixed 1.8x Speed Indicator */}
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-900/80 border border-purple-400/40 text-[11px] font-extrabold text-cyan-300">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-pink-900/80 border border-pink-400/40 text-[11px] font-extrabold text-pink-200">
               <FaBolt className="text-amber-300 text-[10px]" />
               <span>1.8x Speed</span>
             </span>
@@ -262,7 +262,7 @@ export default function AudioPlayer() {
               step="0.05"
               value={volume}
               onChange={(e) => setVolume(parseFloat(e.target.value))}
-              className="w-16 sm:w-20 accent-amber-400 cursor-pointer h-1.5 bg-slate-700 rounded-lg"
+              className="w-16 sm:w-20 accent-pink-400 cursor-pointer h-1.5 bg-rose-900 rounded-lg"
               title="Volume"
             />
           </div>
@@ -273,8 +273,8 @@ export default function AudioPlayer() {
           onClick={togglePlay}
           className={`flex items-center gap-2.5 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm transition-all duration-300 shadow-2xl border ${
             isPlaying
-              ? "bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white border-amber-300 shadow-purple-500/50 animate-pulse"
-              : "bg-slate-900/90 hover:bg-slate-800 text-slate-200 border-purple-500/40 hover:border-purple-400"
+              ? "bg-gradient-to-r from-pink-600 via-rose-600 to-amber-500 text-white border-amber-300 shadow-pink-500/50 animate-pulse"
+              : "bg-rose-950/90 hover:bg-rose-900 text-pink-100 border-pink-500/40 hover:border-pink-400"
           }`}
           aria-label="Play 1.8x Speed Happy Birthday Song"
         >
