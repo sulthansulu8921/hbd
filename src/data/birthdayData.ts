@@ -403,6 +403,13 @@ export const MEMORY_GALLERY_ITEMS: MemoryItem[] = [
     category: "Elegance",
     imageUrl: "/images/ponnu-purple-gown.png",
   },
+  {
+    id: "mem-4",
+    title: "Charming & Graceful",
+    caption: "A beautiful memory of Ponnu radiating warmth, style, and joy.",
+    category: "Special",
+    imageUrl: "/images/ponnu-black-hijab.png",
+  },
 ];
 
 // Heartfelt Final Letter
