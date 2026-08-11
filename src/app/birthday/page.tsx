@@ -48,9 +48,9 @@ export default function BirthdayPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 py-12 sm:py-16 px-3 sm:px-4 relative overflow-hidden">
+    <main className="min-h-screen bg-gradient-to-b from-rose-950 via-pink-950 to-purple-950 text-pink-50 py-12 sm:py-16 px-3 sm:px-4 relative overflow-hidden">
       {/* Background Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-purple-600/20 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-pink-600/30 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Back Button */}
       <div className="max-w-4xl mx-auto mb-6 sm:mb-8 no-print">

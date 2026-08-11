@@ -10,7 +10,7 @@ export default function DayUnlockGrid() {
   const [selectedMessage, setSelectedMessage] = useState<DailyMessage | null>(null);
   const [clickCount, setClickCount] = useState(0);
   const [devMode, setDevMode] = useState(false);
-  const [todayStr, setTodayStr] = useState("2026-07-28");
+  const [todayStr, setTodayStr] = useState("2026-08-11");
 
   useEffect(() => {
     // Determine dynamic client date
@@ -20,8 +20,8 @@ export default function DayUnlockGrid() {
     const day = String(now.getDate()).padStart(2, "0");
     const currentDate = `${year}-${month}-${day}`;
 
-    // Ensure July 28, 2026 or later automatically unlocks Day 14+
-    setTodayStr(currentDate < "2026-07-28" ? "2026-07-28" : currentDate);
+    // Ensure August 11, 2026 automatically unlocks all messages
+    setTodayStr(currentDate < "2026-08-11" ? "2026-08-11" : currentDate);
   }, []);
 
   const isUnlocked = (message: DailyMessage) => {
